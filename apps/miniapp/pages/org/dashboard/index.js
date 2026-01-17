@@ -1,4 +1,4 @@
-import { t } from '../../../utils/i18n';
+const { t } = require('../../../utils/i18n');
 
 Page({
   data: { t },

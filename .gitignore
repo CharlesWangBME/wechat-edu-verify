@@ -9,7 +9,6 @@ pnpm-debug.log*
 
 # Environment & secrets
 .env
-.env.*
 apps/api/env/.env
 apps/jobs/env/.env
 
@@ -21,6 +20,10 @@ miniprogram_npm/
 Thumbs.db
 .vscode/
 .idea/
+!.vscode/extensions.json
 
 # Misc
 *.log
+
+# WeChat DevTools TS build output for pages
+apps/miniapp/pages/**/*.bak

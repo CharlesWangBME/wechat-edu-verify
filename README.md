@@ -22,7 +22,7 @@ The API exposes endpoints for verifying student email addresses via one‑time c
 * **Rate limiting** with per‑email, per‑user, and per‑IP counters, exponential backoff, and soft lockouts.
 * **Idempotency keys** on the OTP request endpoint to deduplicate repeated submissions.
 * **OTP generation** (six digits), hashing (Argon2id), constant‑time verification, single‑use semantics, and time‑to‑live of ten minutes.
-* **Verification store** that records the email domain, verification timestamp, validity window (default 120 days), and JWT identifier (jti).
+* **Verification store** that records the email domain, verification timestamp, validity window (default 120 days), and JWT identifier (jti). The default validity window is set by `VERIFY_TERM_DAYS` in `apps/api/src/routes/verify.routes.ts`.
 * **JWT issuance and validation** using HS256 tokens, with standard claims (`iss`, `aud`, `nbf`, `exp`, `jti`) and revocation support.
 * **Revoke and delete** endpoints to allow users to revoke a verification or delete their data.
 * **Group management** routes to create groups, set verification policies, upload invites, and gate access using verification tokens.
@@ -74,3 +74,14 @@ npm start
 4. Import `apps/miniapp` into the WeChat development tools to run the mini program.
 
 > **Note:** The default implementation uses in‑memory stores for simplicity. For production use, configure Redis for rate limiting and idempotency, a relational database for persisting verification records and group data, and a real SMTP/SES provider for email delivery.
+## Editor Setup
+
+- **Extension**: qiu8310.minapp-vscode (recommended version: 2.4.14)
+- **Workspace recommendation**: the repository includes [.vscode/extensions.json](.vscode/extensions.json) to prompt installation for contributors.
+- **Install (local)**: run
+
+```bash
+code --install-extension qiu8310.minapp-vscode
+```
+
+- **Install (helper)**: from the `apps/api` folder you can run `npm run vscode:install-extensions` which executes the same `code` CLI install command (requires VS Code command‑line tools to be available).
